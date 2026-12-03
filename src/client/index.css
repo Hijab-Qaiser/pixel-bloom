@@ -1,1 +1,174 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  --color-bloom-pink: #e0629a;
+  --color-bloom-blush: #fbd3e2;
+  --color-bloom-lavender: #9c86cc;
+  --color-bloom-lilac: #e6dcf7;
+  --color-bloom-plum: #6f5a7e;
+}
+
+html,
+body {
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ---------- Welcome screen ---------- */
+
+/* Butterfly + rosebud strip, tiled horizontally and centred on the butterfly. */
+.bloom-border {
+  height: clamp(40px, 11vh, 64px);
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+}
+
+.bloom-girl {
+  display: block;
+  height: clamp(150px, min(54vh, 78vw), 300px);
+  width: auto;
+  max-width: 100%;
+  image-rendering: pixelated;
+  overflow: visible;
+}
+
+/* Soft lavender pixel shadow under her feet. */
+.bloom-shadow {
+  width: 62%;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--color-bloom-lilac);
+  clip-path: polygon(
+    8% 0,
+    92% 0,
+    92% 33%,
+    100% 33%,
+    100% 66%,
+    92% 66%,
+    92% 100%,
+    8% 100%,
+    8% 66%,
+    0 66%,
+    0 33%,
+    8% 33%
+  );
+}
+
+/* She walks in from just past the left edge in chunky, retro steps. */
+.bloom-walk-in {
+  animation: bloom-walk-in 2.2s steps(22, end) both;
+}
+
+@keyframes bloom-walk-in {
+  from {
+    transform: translateX(calc(-40vw - 50%));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Little heart that floats up from her waving hand. */
+.bloom-float-heart {
+  animation: bloom-float-heart 1.6s steps(8, end) forwards;
+}
+
+@keyframes bloom-float-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1);
+  }
+}
+
+/* Copy fades in once she has arrived. */
+.bloom-copy {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s steps(5, end),
+    transform 0.5s steps(5, end);
+}
+
+.bloom-copy.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bloom-kicker {
+  font-size: clamp(0.72rem, 3.3vw, 1.25rem);
+  letter-spacing: 0.08em;
+}
+
+.bloom-title {
+  font-weight: 700;
+  font-size: clamp(1.6rem, 8.6vw, 4rem);
+  line-height: 0.95;
+  text-shadow:
+    2px 2px 0 var(--color-bloom-blush),
+    4px 4px 0 var(--color-bloom-lilac);
+}
+
+.bloom-tagline {
+  font-size: clamp(0.72rem, 3.3vw, 1.2rem);
+  line-height: 1.3;
+}
+
+/* Dotted pixel divider between the hearts. */
+.bloom-dots {
+  display: block;
+  width: clamp(36px, 12vw, 72px);
+  height: 3px;
+  background-image: linear-gradient(
+    to right,
+    var(--color-bloom-lavender) 50%,
+    transparent 50%
+  );
+  background-size: 6px 3px;
+}
+
+/* Chunky pixel button with stepped corners. */
+.bloom-button {
+  position: relative;
+  cursor: pointer;
+  padding: 0.45em 1em;
+  font-size: clamp(0.8rem, 3.2vw, 1.05rem);
+  color: #ffffff;
+  background: var(--color-bloom-pink);
+  box-shadow:
+    0 -3px 0 0 #b9467a,
+    0 3px 0 0 #b9467a,
+    -3px 0 0 0 #b9467a,
+    3px 0 0 0 #b9467a,
+    inset 0 -3px 0 0 #c94f87;
+  transition: transform 0.1s steps(2, end);
+}
+
+.bloom-button:hover {
+  background: #e872a6;
+}
+
+.bloom-button:active {
+  transform: translateY(2px);
+}
+
+.bloom-button:focus-visible {
+  outline: 3px dashed var(--color-bloom-lavender);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-copy {
+    transition: none;
+  }
+}
