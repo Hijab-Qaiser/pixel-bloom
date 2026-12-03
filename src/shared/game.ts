@@ -28,6 +28,8 @@ export type ItemId = (typeof ITEM_IDS)[number];
 export const GAME_MODES = ['daily', 'stages', 'endless'] as const;
 export type GameMode = (typeof GAME_MODES)[number];
 
+export const isGameMode = (value: unknown): value is GameMode => GAME_MODES.some((mode) => mode === value);
+
 export const MISSION_SCOPES = [
   'achievements',
   'daily',
@@ -40,7 +42,7 @@ export const DEFAULT_THEME: ThemeId = 'standard';
 /** Haya, the welcome-screen girl, is every player's starter companion. */
 export const DEFAULT_FAIRY: FairyId = 'haya';
 
-/** Planned stage count. Stage layouts arrive with the puzzle mechanics. */
+/** Goal-based stages, played in order (see shared/puzzle/modes.ts). */
 export const STAGE_COUNT = 12;
 
 /** First day of the shared daily challenge, used to number each puzzle. */
@@ -54,7 +56,7 @@ export type FairyDefinition = {
   bio: string;
   /** Fairy Shards needed to befriend. 0 means unlocked from the start. */
   cost: number;
-  /** Planned gameplay perk; activates once puzzle mechanics exist. */
+  /** Gameplay perk while equipped (applied in shared/puzzle/modes.ts). */
   perk: string;
 };
 
@@ -101,7 +103,7 @@ export type ItemDefinition = {
   id: ItemId;
   name: string;
   description: string;
-  /** Where the item can be used once gameplay is live. */
+  /** Where the item is used. */
   usage: string;
 };
 
@@ -159,47 +161,15 @@ export const ITEMS: Record<ItemId, ItemDefinition> = {
 export type ThemeDefinition = {
   id: ThemeId;
   name: string;
-  /** Placeholder swatches until the illustrated item set is delivered. */
-  swatches: readonly string[];
-  /** Soft wash behind the preview and the board. */
-  wash: string;
+  /** One-line mood shown on the Themes screen. Piece art lives in client/themes. */
+  tagline: string;
 };
 
 export const THEMES: Record<ThemeId, ThemeDefinition> = {
-  standard: {
-    id: 'standard',
-    name: 'Standard',
-    swatches: ['#f4a3b5', '#a8e3cf', '#a9c8f2', '#fbe08e', '#f7b38f'],
-    wash: '#fbf1ea',
-  },
-  sakura: {
-    id: 'sakura',
-    name: 'Sakura',
-    swatches: ['#f29bb6', '#fbe3a4', '#a5d9b9', '#fcd3df', '#d3b6ec'],
-    wash: '#fdf0f4',
-  },
-  freshGreen: {
-    id: 'freshGreen',
-    name: 'Fresh Green',
-    swatches: ['#9fd88f', '#e6ef9a', '#8fd0b2', '#c3e58a', '#f2df8f'],
-    wash: '#f2f8ea',
-  },
-  sea: {
-    id: 'sea',
-    name: 'Sea',
-    swatches: ['#8cc3ef', '#a7e2df', '#a3a9ec', '#7fd5d0', '#f4dd96'],
-    wash: '#edf5fb',
-  },
-  autumn: {
-    id: 'autumn',
-    name: 'Autumn',
-    swatches: ['#ef9a63', '#f6cf86', '#d99476', '#f2b96e', '#b8c486'],
-    wash: '#fbf0e6',
-  },
-  snow: {
-    id: 'snow',
-    name: 'Snow',
-    swatches: ['#aac4f0', '#c3b0ec', '#e2b6e3', '#9fdde0', '#f2b9c8'],
-    wash: '#f1f3fb',
-  },
+  standard: { id: 'standard', name: 'Standard', tagline: 'Glossy pink & black Y2K glam' },
+  sakura: { id: 'sakura', name: 'Sakura', tagline: 'Kawaii blossoms & sweet treats' },
+  freshGreen: { id: 'freshGreen', name: 'Fresh Green', tagline: 'Calm clovers, tulips & clouds' },
+  sea: { id: 'sea', name: 'Sea', tagline: 'Iridescent shells & pearls' },
+  autumn: { id: 'autumn', name: 'Autumn', tagline: 'Cozy pumpkins & bakery bites' },
+  snow: { id: 'snow', name: 'Snow', tagline: 'Icy blues & warm cocoa' },
 };

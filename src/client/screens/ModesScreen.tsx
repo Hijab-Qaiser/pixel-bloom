@@ -4,6 +4,7 @@ import { formatTimeLeft } from '../../shared/time';
 import { useNow } from '../app/hooks';
 import { usePlayer } from '../app/playerContext';
 import { BottomBar, ScreenHeader, ScreenLayout } from '../components/ScreenLayout';
+import { HeartsMeter } from '../components/Hearts';
 import { PixelIcon } from '../components/ui';
 
 type ModeCard = {
@@ -55,6 +56,7 @@ export const ModesScreen = ({ onPlay, onBack }: { onPlay: (mode: GameMode) => vo
             <span className="pb-mode-copy">
               <span className="pb-mode-title">{card.title}</span>
               <span className="pb-mode-blurb">{card.blurb}</span>
+              {card.mode === 'stages' ? <HeartsMeter /> : <span className="pb-mode-free">No hearts needed</span>}
             </span>
             <span className="pb-count pb-mode-progress">{card.progress}</span>
           </button>

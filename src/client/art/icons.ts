@@ -23,7 +23,11 @@ export type UiIconId =
   | 'gift'
   | 'star'
   | 'home'
-  | 'restart';
+  | 'restart'
+  | 'settings'
+  | 'soundOn'
+  | 'soundOff'
+  | 'heartEmpty';
 
 const ICON = {
   o: '#4a3a55',
@@ -577,6 +581,74 @@ export const UI_ICONS: Record<UiIconId, Sprite> = {
       '.oBBBBBBBBVo',
       '..oVVVVVVVo.',
       '...ooooooo..',
+    ],
+  },
+  settings: {
+    palette: ICON,
+    rows: [
+      '.....oo.....',
+      '..oo.oo.oo..',
+      '..oLooooLo..',
+      '...oLLLLo...',
+      '.ooLLoolLoo.',
+      'ooLLo..olLoo',
+      'ooLLo..oLLoo',
+      '.ooLLoolLoo.',
+      '...oLLLLo...',
+      '..oLooooLo..',
+      '..oo.oo.oo..',
+      '.....oo.....',
+    ],
+  },
+  soundOn: {
+    palette: ICON,
+    rows: [
+      '............',
+      '....oo...o..',
+      '...oPo....o.',
+      'oooPPo..o..o',
+      'owPPPo...o.o',
+      'obPPPo.o.o.o',
+      'obPPPo.o.o.o',
+      'oPPPPo...o.o',
+      'oooPPo..o..o',
+      '...oPo....o.',
+      '....oo...o..',
+      '............',
+    ],
+  },
+  soundOff: {
+    palette: ICON,
+    rows: [
+      '............',
+      '....oo......',
+      '...olo......',
+      'ooolLo......',
+      'owlLLo.o...o',
+      'ollLLo..o.o.',
+      'ollLLo...o..',
+      'olLLLo..o.o.',
+      'ooolLo.o...o',
+      '...olo......',
+      '....oo......',
+      '............',
+    ],
+  },
+  heartEmpty: {
+    palette: ICON,
+    rows: [
+      '............',
+      '..ooo.ooo...',
+      '.ovvvovvvo..',
+      'ovwvvvvvvvo.',
+      'ovvvvvvvvvo.',
+      'ovvvvvvvvlo.',
+      '.ovvvvvvlo..',
+      '..ovvvvlo...',
+      '...ovvlo....',
+      '....ovo.....',
+      '.....o......',
+      '............',
     ],
   },
 };
