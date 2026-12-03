@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { FAIRIES, FAIRY_IDS, type FairyId } from '../../shared/game';
+import { playSfx } from '../audio/sfx';
 import { usePlayer } from '../app/playerContext';
 import { FairyAvatar } from '../components/FairyAvatar';
 import { BottomBar, ScreenHeader, ScreenLayout } from '../components/ScreenLayout';
-import { ItemIcon, PendingTag, PixelButton, ShardChip, UiIcon } from '../components/ui';
+import { ItemIcon, PixelButton, ShardChip, UiIcon } from '../components/ui';
 
 const CELEBRATE_MS = 1800;
 
@@ -45,7 +46,10 @@ export const FairiesScreen = ({ onBack }: { onBack: () => void }) => {
   const progress = fairy.cost > 0 ? Math.min(100, Math.round((shards / fairy.cost) * 100)) : 100;
 
   const befriend = async () => {
-    if (await unlockFairy(focused)) setCelebrating(focused);
+    if (await unlockFairy(focused)) {
+      playSfx('unlock');
+      setCelebrating(focused);
+    }
   };
   const equip = async () => {
     if (await equipFairy(focused)) setCelebrating(focused);
@@ -84,7 +88,7 @@ export const FairiesScreen = ({ onBack }: { onBack: () => void }) => {
             <p className="pb-card-sub">{fairy.bio}</p>
             <p className="flex flex-wrap items-center gap-2">
               <span className="pb-count">Perk: {fairy.perk}</span>
-              <PendingTag>Active once puzzles arrive</PendingTag>
+              {unlocked && <span className="pb-ready">Active while equipped</span>}
             </p>
 
             {!unlocked && (

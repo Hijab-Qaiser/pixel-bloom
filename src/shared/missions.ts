@@ -16,19 +16,16 @@ export const MISSION_METRICS = [
 ] as const;
 export type MissionMetric = (typeof MISSION_METRICS)[number];
 
-/**
- * Metrics that are already wired to real events. The rest wait for the
- * puzzle mechanics and are shown to players as "unlocks with gameplay".
- */
+/** Metrics wired to real events (all of them, now that puzzles are playable). */
 export const LIVE_METRICS: Record<MissionMetric, boolean> = {
   loginDays: true,
   fairiesBefriended: true,
   themesTried: true,
-  gamesPlayed: false,
-  dailyChallengesCompleted: false,
-  linesCleared: false,
-  stagesCleared: false,
-  endlessBestScore: false,
+  gamesPlayed: true,
+  dailyChallengesCompleted: true,
+  linesCleared: true,
+  stagesCleared: true,
+  endlessBestScore: true,
 };
 
 /** Metrics that keep the highest value seen rather than a running total. */

@@ -8,7 +8,9 @@ export type Screen =
   | { name: 'items' }
   | { name: 'fairies' }
   | { name: 'missions'; scope: MissionScope }
-  | { name: 'play'; mode: GameMode };
+  | { name: 'settings' }
+  /** `resume` continues the saved game instead of starting a new one. */
+  | { name: 'play'; mode: GameMode; resume: boolean };
 
 export type Navigation = {
   screen: Screen;
@@ -29,7 +31,8 @@ export const useNavigation = (): Navigation => {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') back();
+      // Screens that use Escape themselves (the puzzle) mark it handled.
+      if (event.key === 'Escape' && !event.defaultPrevented) back();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

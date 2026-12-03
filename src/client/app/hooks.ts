@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { usePreferences } from './preferences';
 
 const motionQuery = '(prefers-reduced-motion: reduce)';
 
 /** Tracks the OS "reduce motion" preference live. */
-export const useReducedMotion = (): boolean => {
+const useSystemReducedMotion = (): boolean => {
   const [reduced, setReduced] = useState(
     () => typeof window !== 'undefined' && window.matchMedia(motionQuery).matches
   );
@@ -14,6 +15,13 @@ export const useReducedMotion = (): boolean => {
     return () => media.removeEventListener('change', update);
   }, []);
   return reduced;
+};
+
+/** True when animations should be calmed: the in-game setting wins, "system" follows the OS. */
+export const useReducedMotion = (): boolean => {
+  const system = useSystemReducedMotion();
+  const { motion } = usePreferences();
+  return motion === 'reduced' || (motion === 'system' && system);
 };
 
 /** Current time, refreshed every `intervalMs` for countdowns. */

@@ -1,223 +1,258 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Pixel Bloom Daily animated banner: Haya, the Bloom Fairy, walks into the garden and waves. Little blocks. Lovely victories." width="100%">
+<img src="docs/media/welcome.gif" alt="Pixel Bloom's welcome card as it appears in the Reddit feed: Haya walks in, waves hello and a little heart floats up beside her. Welcome to Pixel Bloom. Little blocks. Lovely victories." width="100%">
 
-**A cozy pixel block puzzle that lives inside a Reddit post.**
+<h3>A cozy pixel block puzzle that blooms inside Reddit, every day.</h3>
 
-**Drop pieces, fill rows, and watch them bloom away, with a fairy friend at your side.**
-**One shared puzzle a day for the whole of Reddit, plus stages, an endless mode and a garden to grow.**
+Drop pieces onto an 8×8 garden, fill a row or a column, and watch it bloom away,<br>
+with a fairy friend at your side and a fresh Daily Bloom shared by every Redditor.
 
-<!-- TODO: replace the "coming soon" links below with the live Reddit post, the hackathon page and the demo video. -->
-![Play on Reddit](https://img.shields.io/badge/▶_PLAY_ON_REDDIT-coming_soon-FF4500?style=for-the-badge&logo=reddit&logoColor=white)
-![Reddit Game of the Day Hackathon](https://img.shields.io/badge/🌸_Reddit-Game_of_the_Day_Hackathon-F2789F?style=for-the-badge)
+<br>
+
+<!-- TODO: replace the "coming soon" badges with links to the live post and the demo video. -->
+![Play on Reddit](https://img.shields.io/badge/PLAY_ON_REDDIT-coming_soon-FF4500?style=for-the-badge&logo=reddit&logoColor=white)
+[![Reddit Game of the Day Hackathon](https://img.shields.io/badge/Reddit-Game_of_the_Day_Hackathon-E0609A?style=for-the-badge)](https://redditgameofday2026.devpost.com/)
 ![Demo video](https://img.shields.io/badge/Demo_video-coming_soon-FF0000?style=for-the-badge&logo=youtube&logoColor=white)
 
-![Devvit Web](https://img.shields.io/badge/Devvit_Web-0.15-FF4500?style=flat-square&logo=reddit&logoColor=white)
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Devvit Web](https://img.shields.io/badge/Devvit_Web-FF4500?style=flat-square&logo=reddit&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Hono](https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white)
 ![Redis](https://img.shields.io/badge/Devvit_Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js_24-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Pixel art](https://img.shields.io/badge/art-hand--made_pixels-B02D66?style=flat-square)
+![Node.js 24](https://img.shields.io/badge/Node.js_24-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+
+[Overview](#overview) &nbsp;·&nbsp; [Play](#play) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Getting started](#getting-started) &nbsp;·&nbsp; [Team](#team)
 
 </div>
 
-<!--
-  TODO: drop a short screen recording of a real run here once it is captured, e.g.
-  <p align="center"><img src="docs/assets/gameplay.gif" alt="Pixel Bloom gameplay" width="360"></p>
--->
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/media/menu.gif" alt="Main menu: the equipped fairy idles and bobs on her pedestal above today's Daily Bloom, and tiles for Stages, Endless, Themes, Items, Fairies and Missions" width="100%"></td>
+    <td align="center" width="33%"><img src="docs/media/gameplay.gif" alt="A real Daily Bloom run: pieces are picked from the tray, placed on the board, and completed rows clear with a sparkle and a score pop" width="100%"></td>
+    <td align="center" width="33%"><img src="docs/media/fairies.gif" alt="Browsing the Fairies collection: Kiro, Glam, Darya and Haya pop onto the stage in turn; Glam is still a locked lavender silhouette, 6 shards from being befriended" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Your garden</b></sub></td>
+    <td align="center"><sub><b>A Daily Bloom run</b></sub></td>
+    <td align="center"><sub><b>Fairy companions</b></sub></td>
+  </tr>
+</table>
 
 ---
 
-## 🌸 Overview
+## Overview
 
 ### The idea
 
-Most of Reddit is scrolled past in a second. A daily game is different: it gives people a reason to come back, a small shared moment ("did you get today's?"), and something to talk about in the comments. The best daily games are quick to start, calm to play and satisfying to finish, and they never ask the player to leave the place they already are.
+Most of Reddit is scrolled past in a second. A daily game is different: it gives people a reason to come back, a small shared moment (*"did you get today's?"*) and something to talk about in the comments. The best daily games are quick to start, calm to play and satisfying to finish, and they never ask the player to leave the place they already are.
 
 ### The game
 
-Pixel Bloom Daily is a block puzzle that runs directly inside a Reddit post. Pieces drop onto an 8×8 garden board; complete a row or a column and it blooms away for points. Every day at 00:00 UTC a new **Daily Bloom** puzzle opens, and it is the same puzzle for every player on Reddit. Around that sits a small garden to grow: fairy companions to befriend, themes to try, items to collect and missions that reset daily, weekly and monthly.
+Pixel Bloom Daily is a block puzzle that runs directly inside a Reddit post. Three pieces wait in a tray; drop them onto an 8×8 garden, and every row or column you complete blooms away for points. Each day at 00:00 UTC a new **Daily Bloom** opens with the same deal for every player on Reddit. Around the puzzle sits a small garden to grow: fairy companions with real gameplay perks, six illustrated themes, power-ups, and missions that refresh daily, weekly and monthly.
 
 Four principles shape the design:
 
-- **Cozy, not stressful.** Soft pastels, hand-made pixel art and a cheerful companion. There are no timers in the core loop and no punishment for a slow, thoughtful move.
-- **One day, one puzzle, one community.** The Daily Bloom is numbered from day one and shared by everyone, so every player is talking about the same board.
-- **Fair, server-side progress.** Inventory, fairies and mission rewards live on the server. Claims are atomic, so a double tap can never grant a reward twice or spend the same shard twice.
-- **Built for the feed.** The post shows a lightweight animated welcome card in the feed; the full game only loads once the player taps in.
+- **Cozy, never stressful.** Soft pastels, hand-drawn pixel art and a cheerful companion. There is no timer, and a slow, thoughtful move is never punished.
+- **One day, one puzzle, one community.** The Daily Bloom is dealt from a seed derived from the date, so everyone plays the same board and can compare scores in the comments.
+- **Fair by construction.** The rules engine is shared by the client and the server. A game is a server-issued setup plus the moves the player made, so the server can replay it to check a result instead of trusting it.
+- **Built for the feed.** The post shows a light, animated welcome card in the feed; the full game only loads once the player taps in.
 
 ---
 
-## ▶️ Play
+## Play
 
 | | |
 |---|---|
-| **Play on Reddit** | <!-- TODO: link to the live post or subreddit --> _Link coming soon_ |
-| **Demo video** | <!-- TODO: link to the demo video --> _Coming soon_ |
-| **Platform** | Any Reddit client that supports interactive posts, on desktop and mobile |
+| **Play on Reddit** | <!-- TODO: link to the live post or subreddit --> *Link coming soon* |
+| **Demo video** | <!-- TODO: link to the demo video --> *Coming soon* |
+| **Platforms** | Any Reddit client that supports interactive posts, on desktop and mobile |
 
 1. Open the Pixel Bloom post. Haya, the Bloom Fairy, walks into the card and waves hello.
 2. Tap **Tap to bloom** to open the full game.
 3. Pick a mode, place your pieces, and come back tomorrow for the next Daily Bloom.
 
-> Not logged in? You can still look around as a guest. Progress is only saved for logged-in Redditors.
+> Visitors who are not logged in can look around as guests. Scores, shards and progress are saved for logged-in Redditors.
 
 ---
 
-## ✨ Features
-
-### A day in the garden
-
-```
-  ┌────────────┐   ┌────────────┐   ┌────────────┐   ┌────────────┐   ┌────────────┐   ┌────────────┐
-  │1  WELCOME  │──►│2  GARDEN   │──►│3  CHOOSE   │──►│4  BLOOM    │──►│5  CLAIM    │──►│6  GROW     │
-  │            │   │            │   │    A MODE  │   │            │   │            │   │            │
-  │Haya walks  │   │your fairy, │   │Daily,      │   │place pieces│   │finish      │   │befriend    │
-  │into the    │   │shards and  │   │Stages or   │   │fill lines, │   │missions,   │   │fairies,    │
-  │post and    │   │today's     │   │Endless     │   │chain combos│   │collect     │   │try themes, │
-  │waves       │   │progress    │   │            │   │            │   │rewards     │   │stock items │
-  └────────────┘   └────────────┘   └────────────┘   └────────────┘   └────────────┘   └────────────┘
-```
+## Features
 
 ### The core loop
 
-<p align="center"><img src="docs/assets/core-loop.svg" alt="Animated board: a three-block piece slides from the tray into a gap, completes the row, and the row bursts into sparkles for +160 points" width="100%"></p>
+<table>
+  <tr>
+    <td width="42%" align="center"><img src="docs/media/game.png" alt="The game screen: score and best at the top, the 8×8 board, three pieces in the tray, and the equipped fairy with the four power-ups below" width="100%"></td>
+    <td width="58%">
 
-Three pieces wait in the tray. Drop one anywhere it fits on the 8×8 board; fill a full row or column and it clears with a burst of sparkles. Clear lines back to back to build a combo, and keep the board open for as long as you can. When no remaining piece fits, the run is over.
+**Place.** Drag a piece from the tray onto the board, or tap a piece and then tap where it should go. Every block placed scores a point.
+
+**Bloom.** Fill a whole row or column and it clears with a burst of sparkles. Clearing several lines at once is worth far more: **20 × lines²** points.
+
+**Combo.** Clear lines on consecutive turns to raise your combo multiplier, up to **×8**. A combo survives up to three placements without a clear, so there is room to set up the next one.
+
+**Keep the garden open.** When all three pieces are used, a new set is dealt. The run ends when no remaining piece fits anywhere on the board.
+
+</td>
+  </tr>
+</table>
 
 ### Three ways to play
 
-<p align="center"><img src="docs/assets/modes.svg" alt="Three mode cards drawn in pixel art: Daily with a calendar heart and a sunny meadow, Stages with a winding path to a flag, Endless with a sleepy moon among the stars" width="100%"></p>
+<p align="center"><img src="docs/media/modes.png" alt="Choose a Mode screen with pixel-art cards for Daily, Stages and Endless" width="320"></p>
 
-| Mode | What it is | What you are chasing |
+| Mode | How it works | What you chase |
 |---|---|---|
-| **Daily** | One shared puzzle per day, numbered from Daily Bloom #1 (1 December 2026) and reset at 00:00 UTC | Today's best score, and bragging rights in the comments |
-| **Stages** | A path of 12 goal-based puzzles | Clearing every stage |
-| **Endless** | A classic run that only ends when the board fills up | Your personal best |
+| **Daily** | One deal per day, seeded from the date and identical for every player. Numbered from Daily Bloom #1 (1 December 2026), refreshed at 00:00 UTC. | Today's best score |
+| **Stages** | Twelve goal-based puzzles. Goals rise from 150 to 1,250 points, and each stage starts with more blocks already in the garden (from 4 up to 24). Each attempt uses a stamina heart. | Clearing all twelve |
+| **Endless** | A fresh random deal every time, played until the board fills up. | Your personal best |
+
+Daily and Endless are always free to play. Stages draw on **five stamina hearts**: one heart comes back every 30 minutes, or right away with a Stamina item.
 
 ### Fairy companions
 
-<p align="center"><img src="docs/assets/fairies.svg" alt="Four animated fairy cards: Haya the Bloom Fairy, Kiro the Moonlit Ghost, Glam the Sparkle Fairy and Darya the Tide Fairy, each gently bobbing and blinking" width="100%"></p>
+Every player starts with Haya. The others are befriended with **Fairy Shards**, and the equipped fairy's perk applies to the whole game. Fairies you have not met yet appear as soft lavender silhouettes, so you can see who is waiting without spoiling their colours.
 
-Every player starts with Haya. The others are befriended with **Fairy Shards** earned from missions, and the equipped fairy keeps you company on the board, each with a perk of their own.
-
-| Fairy | Kind | To befriend | Perk |
+| Fairy | | To befriend | Perk in play |
 |---|---|---|---|
-| **Haya**, Bloom Fairy | Starter | Free | Score +3% |
-| **Kiro**, Moonlit Ghost | Ghost | 20 shards | Combo Grace +1 |
-| **Glam**, Sparkle Fairy | Glam | 40 shards | Shard drops +10% |
-| **Darya**, Tide Fairy | Mermaid | 60 shards | Line clears +5% |
+| **Haya** | Bloom Fairy | Starter | Every point scored +3% |
+| **Kiro** | Moonlit Ghost | 20 shards | Combo Grace +1: a combo survives one extra placement without a clear |
+| **Glam** | Sparkle Fairy | 40 shards | Fairy Shards earned +10% |
+| **Darya** | Tide Fairy | 60 shards | Line-clear points +5% |
 
-Fairies you have not met yet appear as soft lavender silhouettes, so you can see who is waiting without spoiling their colours. Every fairy has idle, sway, blink and happy frames, all drawn pixel by pixel.
+Each fairy is drawn pixel by pixel, with idle, sway, blink and happy frames. Your fairy bobs beside the board and lights up when a combo is running.
 
-### Missions and rewards
+### Shards, missions and items
 
-Missions measure only what really happened: progress moves when the server records a real event for the player, and nothing is simulated.
+**Fairy Shards** are earned by playing: one for every 150 points, up to 12 a game, plus a bonus 3 the first time you clear a stage. Missions add more, along with power-ups.
 
-| List | Resets | Examples |
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/missions.png" alt="Missions screen with Daily, Weekly, Monthly and Achievement tabs, progress bars and claimable rewards" width="100%"></td>
+    <td width="50%" align="center"><img src="docs/media/items.png" alt="Items screen listing power-ups and how many of each the player owns" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Missions</b> · daily, weekly, monthly and lifetime</sub></td>
+    <td align="center"><sub><b>Items</b> · power-ups and keepsakes</sub></td>
+  </tr>
+</table>
+
+| Missions | Reset | For example |
 |---|---|---|
-| **Daily** | Every day at 00:00 UTC | Log in · Play 3 games · Finish the Daily Challenge |
+| **Daily** | Every day, 00:00 UTC | Log in · Play 3 games · Finish the Daily Challenge |
 | **Weekly** | Every Monday (ISO week) | Log in on 5 days · Clear 100 lines · Finish 3 Daily Challenges |
-| **Monthly** | On the 1st of the month | Log in on 15 days · Clear 10 stages · Score 50,000 in Endless |
+| **Monthly** | The 1st of each month | Log in on 15 days · Clear 10 stages · Score 50,000 in Endless |
 | **Achievements** | Never | First bloom · Befriend every fairy · Play 100 games · Score 100,000 in Endless |
 
-Rewards can be claimed one at a time or all at once with **Claim all**, and the main menu shows a badge whenever something is ready.
+| Power-up | Effect |
+|---|---|
+| **Swap** | Trade the pieces in your tray for a fresh set |
+| **Bomb** | Clear a 3×3 patch of the board |
+| **Line Bomb** | Clear one full row or column of your choice |
+| **Undo** | Take back your last placement |
+| **Score Boost** | Earn 1.5× points for the rest of the game |
 
-### Items and power-ups
+### Six illustrated themes
 
-| Item | Effect | Used |
-|---|---|---|
-| **Swap** | Trade your three upcoming pieces for a fresh set | In play |
-| **Bomb** | Clear a 3×3 patch of the board | In play |
-| **Line Bomb** | Clear one full row or column | In play |
-| **Undo** | Take back your last placement | In play |
-| **Score Boost** | Earn 1.5× points for the next game | Before a game |
-| **Stamina +1 / +5** | Restore stamina hearts for Stages | Stages |
-| **Fairy Shard** | Glittering keepsakes used to befriend new fairies | Fairies |
+<table>
+  <tr>
+    <td width="42%" align="center"><img src="docs/media/themes.gif" alt="A Daily Bloom board re-skinned mid-game from the pause menu through all six themes: Standard, Sakura, Fresh Green, Sea, Autumn and Snow" width="100%"></td>
+    <td width="58%">
 
-### Six themes
+Every theme repaints the board and gives the pieces their own set of eight hand-drawn pixel tiles.
 
-Repaint the garden to suit your mood: **Standard**, **Sakura**, **Fresh Green**, **Sea**, **Autumn** and **Snow**. Your choice is saved to your profile and follows you to every post.
+- **Standard**: glossy pink-and-black Y2K glam, with bows, gems and a disco ball
+- **Sakura**: pastel blossoms and sweets, from macarons to boba tea
+- **Fresh Green**: calm clovers, tulips, clouds and ribbons
+- **Sea**: iridescent shells, pearls and jellyfish
+- **Autumn**: pumpkins, falling leaves and bakery treats
+- **Snow**: a cozy winter in icy blue, with warm cocoa
+
+Themes can also be switched mid-game from the pause menu.
+
+</td>
+  </tr>
+</table>
 
 ### Made for Reddit
 
-- **A light feed card.** The inline view is a small React entry point with one animation; the full game (`game.html`) loads only when the player taps in.
+- **A light feed card.** The inline view is a small entry point with a single animation; the full game loads only when the player taps in.
 - **One shared clock.** Every reset happens at 00:00 UTC, so the whole community shares the same day, week and month.
-- **Hello, u/you.** The garden greets each player by their Reddit username, and visitors who are not logged in can still look around as guests.
-- **Gentle on every player.** All animation respects `prefers-reduced-motion`, controls carry accessible labels, and <kbd>Esc</kbd> goes back a screen on desktop.
+- **Hello, u/you.** The garden greets each player by their Reddit username.
+- **Never lose a run.** Games autosave to the server as you play. Close the post mid-game and the main menu offers **Continue**, picking up on exactly the same board.
+- **Gentle on every player.** A Settings screen turns sound effects on or off and chooses the motion level: *Match device*, *Full sparkle* or *Calm*. Controls carry accessible labels, every piece can be placed by tapping instead of dragging, the keyboard can play the whole game, and <kbd>Esc</kbd> goes back a screen on desktop.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
-Pixel Bloom Daily is a Devvit Web app with three parts: two React entry points rendered inside the Reddit post, a Hono server running in Devvit's serverless Node environment, and Devvit's per-app Redis for storage.
+Pixel Bloom Daily is a Devvit Web app in three parts: two React entry points rendered inside the Reddit post, a Hono server running in Devvit's serverless Node environment, and Devvit's per-app Redis. The rules engine lives in `src/shared/` and is imported by both sides.
 
 ```
-┌─ 1  THE REDDIT POST  ·  runs in an iframe on Reddit ──────── src/client/ ─┐
+┌─ 1  THE REDDIT POST  ·  an iframe on Reddit ──────────────── src/client/ ─┐
 │                                                                            │
-│  Inline view    splash.html ──► WelcomeScreen                              │
+│  Inline view    splash.html ──► welcome card                               │
 │                 Haya walks in and waves  ·  "Tap to bloom"                 │
-│                        │  requestExpandedMode('game')                      │
-│                        ▼                                                   │
-│  Expanded view  game.html ───► App  (stack navigator, Esc goes back)       │
-│                 MainMenu · Modes · Game · Fairies · Missions · Items ·     │
-│                 Themes                                                     │
-│                 PlayerProvider keeps one PlayerSnapshot for every screen   │
+│                       │  requestExpandedMode('game')                       │
+│                       ▼                                                    │
+│  Expanded view  game.html ───► App: menu, modes, game, fairies,            │
+│                 missions, items, themes                                    │
+│                 PlayerProvider keeps one player snapshot for every screen  │
 └──────────────────────────────────────┬─────────────────────────────────────┘
-                                       │  fetch /api/*  ·  JSON  ·  { status, snapshot, message }
+                                       │  fetch /api/*  (JSON)
                                        ▼
 ┌─ 2  DEVVIT SERVER  ·  Node serverless  ·  Hono ─────────────── src/server/ ─┐
-│  GET  /api/player              load the garden, count today's log-in       │
-│  POST /api/player/theme        apply a theme                               │
-│  POST /api/fairies/equip       equip a befriended fairy                    │
-│  POST /api/fairies/unlock      spend shards to befriend a fairy            │
-│  POST /api/missions/claim      claim one mission                           │
-│  POST /api/missions/claim-all  claim everything ready in one list          │
-│  /internal/menu · /internal/triggers   create the game post (mod menu,     │
-│                                        and automatically on app install)   │
+│  player      load the garden, count today's log-in, themes, settings       │
+│  fairies     equip, or spend shards to befriend                            │
+│  missions    claim one, or claim everything ready in a list                │
+│  game        start a session, sync its moves, spend items, finish          │
+│  internal    create the game post (mod menu, and on app install)           │
 └──────────────────────────────────────┬─────────────────────────────────────┘
                                        │  WATCH / MULTI  ·  HSETNX  ·  TTL per period
                                        ▼
 ┌─ 3  DEVVIT REDIS ─────────────────────────────────────────────────────────┐
 │  pb:player:{userId}:profile                              profile (JSON)    │
+│  pb:player:{userId}:session                              game in progress  │
+│  pb:player:{userId}:results                              finished games    │
 │  pb:player:{userId}:missions:{scope}:{period}:counters   metric → value    │
 │                                              :claimed    missionId → time  │
 │                                              :days       YYYY-MM-DD seen   │
 └────────────────────────────────────────────────────────────────────────────┘
 
-        src/shared/  ·  game data, mission rules, UTC period keys and type guards,
-                        imported by both the client and the server
+  src/shared/puzzle/   board, pieces, scoring, modes and sessions:
+                       one deterministic engine used by both client and server
 ```
 
-A few decisions worth calling out:
+Decisions worth calling out:
 
-- **One snapshot, everywhere.** Every API call returns the player's complete `PlayerSnapshot` (profile, all four mission lists and today's Daily Bloom), so the client never has to merge partial updates.
-- **Race-proof spending.** Profile changes run as a read-modify-write inside a Redis `WATCH`/`MULTI` transaction with retries, so two quick taps cannot double-spend shards.
-- **Claims that cannot double-pay.** A claim is recorded with `HSETNX` before rewards are granted, and rolled back if granting fails.
-- **Periods that clean up after themselves.** Mission keys carry their period in the name (`2026-12-03`, `2026-W49`, `2026-12` or `lifetime`) and expire on their own once the period is over.
-- **Defensive parsing, no casts.** Stored data is rebuilt field by field through type guards and falls back to safe defaults, and fairy ids from earlier builds are migrated so saved progress carries over.
+- **Deterministic, replayable games.** The server issues each game's setup (mode, seed, fairy, stage); the client autosaves the ordered list of moves. Replaying the moves through the shared engine reproduces the exact game, which is how **Continue** restores a run and how the server scores a finished game itself instead of trusting the client.
+- **Race-proof spending.** Profile changes run as a read-modify-write inside a Redis `WATCH`/`MULTI` transaction with retries, so two quick taps can never spend the same shards twice.
+- **Claims that cannot double-pay.** A mission claim is recorded with `HSETNX` before its rewards are granted, and rolled back if granting fails.
+- **Periods that clean up after themselves.** Mission keys carry their period in the name (`2026-12-03`, `2026-W49`, `2026-12` or `lifetime`) and expire once the period is over.
+- **Defensive parsing, no casts.** Stored data is rebuilt field by field through type guards with safe defaults, and older saves are migrated so progress carries over.
 
 ---
 
-## 🧑‍💻 Getting Started
+## Getting started
 
 ### Prerequisites
 
 - **Node.js 24.18 or later** (see `.nvmrc`)
 - A **Reddit account** connected to the [Reddit Developer Platform](https://developers.reddit.com/)
-- A **test subreddit you moderate**, set under `dev.subreddit` in `devvit.json`
+- A **test subreddit you moderate**, set as `dev.subreddit` in `devvit.json`
 
 ### Run locally
 
 ```bash
 npm install
 npm run login        # connect the Devvit CLI to your Reddit account
-npm run dev          # build in watch mode and playtest live on your test subreddit
+npm run dev          # rebuild on every change and playtest live on your test subreddit
 ```
 
-`npm run dev` starts a Devvit playtest session. Open your test subreddit, use the moderator menu item **Create a new post** (a post is also created automatically when the app is installed), and the game loads right in the feed.
+`npm run dev` starts a Devvit playtest session. Open your test subreddit, choose **Create a new post** from the moderator menu (a post is also created automatically when the app is installed), and the game loads right in the feed.
 
 ### Scripts
 
@@ -233,13 +268,15 @@ npm run dev          # build in watch mode and playtest live on your test subred
 
 CI runs the type check, lint, unit tests and build on every push and pull request to `main`.
 
-### Regenerating the README art
+### Refreshing the README media
 
-Everything in `docs/assets/` is rendered from the game's own pixel data, so the README always matches what ships. After changing a sprite, palette or fairy:
+Every image and GIF in `docs/media/` is recorded from the real game: the client is built on its own, served locally with a demo player, and driven in headless Chrome at 2× pixel density. The gameplay clip is a real Daily Bloom, planned move by move with the game's own engine. Requires Chrome, plus Python with Pillow and NumPy.
 
 ```bash
-npx rolldown tools/readme-art.ts --format esm --platform node -o dist/readme-art.mjs
-node dist/readme-art.mjs
+npx vite build --config tools/readme/vite.config.ts
+npx rolldown tools/readme/capture.ts --format esm --platform node -o dist/readme-capture.mjs
+node dist/readme-capture.mjs          # screenshots + raw frames (CAPTURE=menu,themes for just some scenes)
+python tools/readme/encode.py         # frames -> crisp looping GIFs
 ```
 
 ### Repository layout
@@ -250,19 +287,24 @@ pixel-bloom-daily/
 │   ├── client/                     # Everything rendered inside the Reddit post
 │   │   ├── splash.html / .tsx      # Inline view: the animated welcome card in the feed
 │   │   ├── game.html / .tsx        # Expanded view: the full game
-│   │   ├── welcome/                # Welcome screen: Haya's pixel maps, palette, walk-and-wave sequence
+│   │   ├── welcome/                # Welcome card: Haya's pixel maps, palette, walk-and-wave sequence
 │   │   ├── app/                    # App shell: navigator, PlayerProvider, API client, hooks
 │   │   ├── screens/                # Main menu, modes, game, fairies, missions, items, themes
-│   │   ├── components/             # Shared UI: pixel buttons, layouts, fairy avatar
+│   │   ├── game/                   # Board, tiles and piece rendering
+│   │   ├── themes/                 # Six themes, each with eight hand-drawn tile sprites
 │   │   ├── fairies/                # Fairy sprites and their idle / sway / blink / happy frames
+│   │   ├── components/             # Shared UI: pixel buttons, layouts, fairy avatar
 │   │   └── art/                    # Pixel icons, item art and mode scenes
 │   ├── server/
 │   │   ├── index.ts                # Hono app: /api and /internal routes
-│   │   ├── routes/                 # Player API, menu items, forms, app-install trigger
-│   │   └── core/                   # Redis access: profiles, missions, post creation
-│   └── shared/                     # Game data, mission rules, UTC time keys, API types
-├── docs/assets/                    # README artwork (animated SVGs)
-├── tools/                          # TypeScript project configs and the README art generator
+│   │   ├── routes/                 # Player and game API, menu items, forms, app-install trigger
+│   │   └── core/                   # Redis access: profiles, game sessions, missions, post creation
+│   └── shared/
+│       ├── puzzle/                 # The rules engine: board, shapes, scoring, modes, sessions, seeded RNG
+│       └── *.ts                    # Game data, missions, UTC time keys, API types
+├── docs/media/                     # README screenshots and GIFs, recorded from the real game
+├── docs/assets/                    # README border art
+├── tools/                          # TypeScript project configs and the README capture tools
 ├── public/                         # Static files
 ├── .github/workflows/ci.yaml       # CI: type check, lint, unit tests, build
 ├── devvit.json                     # Devvit app config: entry points, menu items, triggers
@@ -271,18 +313,18 @@ pixel-bloom-daily/
 
 ---
 
-## ⚖️ Disclaimer & Acknowledgements
+## Disclaimer & acknowledgements
 
-Pixel Bloom Daily is an independent game built for a hackathon on Reddit's Developer Platform. It is not made, sponsored or endorsed by Reddit, Inc. Reddit, Snoo and related marks are trademarks of Reddit, Inc. The game stores only what it needs to play: each player's profile and mission progress, keyed by their Reddit user id inside the app's own Redis. All characters, artwork and pixel sprites are original work made for this project.
+Pixel Bloom Daily is an independent game built for a hackathon on Reddit's Developer Platform. It is not made, sponsored or endorsed by Reddit, Inc. Reddit, Snoo and related marks are trademarks of Reddit, Inc. The game stores only what it needs to play: each player's profile, game sessions and mission progress, keyed by their Reddit user id inside the app's own Redis. All characters, artwork and pixel sprites are original work made for this project.
 
-<!-- TODO: add the source of the butterfly and rosebud bead-chart border if it was adapted from someone else's pattern. -->
+<!-- TODO: credit the source of the butterfly and rosebud border if it was adapted from someone else's bead pattern. -->
 
 With thanks to:
 
 - **[Reddit Developer Platform (Devvit)](https://developers.reddit.com/)**, which runs the game inside Reddit, and its React starter template, which this project began from (BSD-3-Clause)
 - **[Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans)** by Stefie Justprince, served through [Fontsource](https://fontsource.org/) (SIL Open Font License)
 - **[React](https://react.dev/)**, **[Vite](https://vite.dev/)**, **[Tailwind CSS](https://tailwindcss.com/)**, **[Hono](https://hono.dev/)** and **[TypeScript](https://www.typescriptlang.org/)**, the tools it is built with
-- <!-- TODO: hackathon name and link --> **Reddit's Game of the Day Hackathon**, the event this was built for
+- **[Reddit's Game of the Day Hackathon 2026](https://redditgameofday2026.devpost.com/)** — the event Pixel Bloom was built for.
 - Every cozy daily puzzle that made a morning a little brighter
 
 ---

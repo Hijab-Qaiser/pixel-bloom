@@ -191,6 +191,7 @@ button.pb-panel:active {
   padding: 4px 9px;
   font-size: 14px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--pb-ink);
   background: #fff1d2;
   box-shadow:
@@ -208,6 +209,8 @@ button.pb-panel:active {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
   background: var(--pb-plum);
   white-space: nowrap;
@@ -578,20 +581,19 @@ button.pb-panel:active {
   padding: 0.6rem;
 }
 
-.pb-swatches {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  padding: 0.55rem 0.4rem;
+/* A theme's six puzzle pieces on a tiny board. */
+.pb-theme-preview {
+  display: grid;
+  gap: 3px;
+  padding: 4px;
+  border: 3px solid;
 }
 
-.pb-swatch {
-  flex: 1;
-  max-width: 26px;
-  aspect-ratio: 4 / 5;
-  box-shadow:
-    inset 0 -3px 0 0 rgba(0, 0, 0, 0.12),
-    inset 0 3px 0 0 rgba(255, 255, 255, 0.45);
+.pb-theme-tagline {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--pb-ink-soft);
+  text-align: center;
 }
 
 .pb-theme-name {
@@ -656,6 +658,11 @@ button.pb-panel:active {
 
 .pb-item.is-empty .pb-item-icon {
   opacity: 0.6;
+}
+
+/* An empty stack reads as "none yet" rather than a loud badge. */
+.pb-item.is-empty .pb-count {
+  background: var(--pb-ink-soft);
 }
 
 .pb-item-name {
@@ -870,6 +877,7 @@ button.pb-panel:active {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
 .pb-roster-friend {
@@ -1016,29 +1024,50 @@ button.pb-panel:active {
 
 /* ---------- gameplay ---------- */
 
+/* Theme colours arrive as --pb-board-* / --pb-accent vars on .pb-game. */
+.pb-game {
+  --pb-board-frame: var(--pb-pink-dark);
+  --pb-board-wash: #fff8f2;
+  --pb-empty: #f6ebee;
+  --pb-empty-edge: #ead7df;
+  --pb-accent: var(--pb-pink);
+  --pb-accent-ink: #ffffff;
+  touch-action: manipulation;
+}
+
 .pb-game-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: start;
   gap: 0.5rem;
-  padding: 0.8rem 1rem 0.3rem;
+  padding: 0.7rem 1rem 0.2rem;
 }
 
 .pb-best {
   font-weight: 700;
   font-size: 14px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .pb-mode-tag {
   overflow: hidden;
+  margin-top: 1px;
   font-size: 12px;
-  color: #b8692a;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  /* The theme accent, deepened so small text stays readable on the light HUD. */
+  color: color-mix(in srgb, var(--pb-accent) 70%, var(--pb-ink));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .pb-score-label {
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
   color: var(--pb-ink-soft);
 }
 
@@ -1046,6 +1075,9 @@ button.pb-panel:active {
   font-weight: 700;
   font-size: 36px;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+  /* A hard pixel drop in the theme tint lifts the number off the background. */
+  text-shadow: 0 3px 0 color-mix(in srgb, var(--pb-accent) 28%, transparent);
 }
 
 .pb-pause {
@@ -1054,12 +1086,12 @@ button.pb-panel:active {
   width: 36px;
   height: 36px;
   cursor: pointer;
-  background: var(--pb-pink);
+  background: var(--pb-accent);
   box-shadow:
-    0 -3px 0 0 var(--pb-pink-dark),
-    0 3px 0 0 var(--pb-pink-dark),
-    -3px 0 0 0 var(--pb-pink-dark),
-    3px 0 0 0 var(--pb-pink-dark);
+    0 -3px 0 0 var(--pb-board-frame),
+    0 3px 0 0 var(--pb-board-frame),
+    -3px 0 0 0 var(--pb-board-frame),
+    3px 0 0 0 var(--pb-board-frame);
   touch-action: manipulation;
 }
 
@@ -1068,71 +1100,439 @@ button.pb-panel:active {
   align-items: center;
   gap: 4px;
   font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--pb-ink-soft);
+  white-space: nowrap;
+}
+
+.pb-combo span:first-child {
+  margin-right: 2px;
+}
+
+.pb-combo.is-live {
+  color: color-mix(in srgb, var(--pb-accent) 70%, var(--pb-ink));
 }
 
 .pb-combo-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border: 2px solid var(--pb-line-strong);
   background: #ffffff;
+}
+
+.pb-combo-dot.is-on {
+  border-color: var(--pb-accent);
+  background: var(--pb-accent);
+}
+
+.pb-goal {
+  padding: 2px 1rem 0;
+}
+
+.pb-goal-bar span {
+  background: repeating-linear-gradient(90deg, var(--pb-accent) 0 6px, var(--pb-board-frame) 6px 8px);
+}
+
+/* Board + tray share the measured play area. */
+.pb-play {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 8px;
+}
+
+.pb-board-wrap {
+  position: relative;
 }
 
 .pb-board {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 3px;
-  width: min(100%, 440px, max(210px, calc(100dvh - 300px)));
-  aspect-ratio: 1;
-  padding: 6px;
-  box-shadow:
-    0 -3px 0 0 #ead7cf,
-    0 3px 0 0 #ead7cf,
-    -3px 0 0 0 #ead7cf,
-    3px 0 0 0 #ead7cf,
-    0 8px 0 0 rgba(107, 85, 118, 0.08);
+  background: var(--pb-board-wash);
+  border: 4px solid var(--pb-board-frame);
+  box-shadow: 0 6px 0 0 rgba(78, 59, 92, 0.12);
 }
 
+/* An open space: a light well on the darker grid, with a crisp 1px outline
+   and a soft top shade so it reads as a slot a piece drops into. */
 .pb-cell {
-  background: rgba(107, 85, 118, 0.07);
-  box-shadow: inset 0 2px 0 0 rgba(107, 85, 118, 0.06);
-}
-
-.pb-board-note {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--pb-ink-soft);
-  white-space: nowrap;
-  background: #ffffff;
+  position: relative;
+  display: block;
+  background: var(--pb-empty);
   box-shadow:
-    0 -2px 0 0 var(--pb-line),
-    0 2px 0 0 var(--pb-line),
-    -2px 0 0 0 var(--pb-line),
-    2px 0 0 0 var(--pb-line);
+    inset 0 0 0 1px var(--pb-empty-edge),
+    inset 0 3px 0 0 color-mix(in srgb, var(--pb-empty-edge) 40%, var(--pb-empty));
 }
 
-.pb-slots {
+.pb-cell.is-interactive {
+  cursor: pointer;
+}
+
+/* Lines that will clear if you drop here. */
+.pb-cell.is-clearing::after,
+.pb-cell.is-aimed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pb-cell.is-clearing::after {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 0 3px var(--pb-accent);
+}
+
+.pb-cell.is-aimed::after {
+  background: rgba(239, 79, 122, 0.22);
+  box-shadow: inset 0 0 0 3px var(--pb-alert);
+}
+
+/* A filled cell: tile colour + pixel bevel + whole-pixel icon. */
+.pb-piece-tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--tile);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  box-shadow:
+    inset var(--bevel, 3px) var(--bevel, 3px) 0 0 var(--tile-light),
+    inset calc(var(--bevel, 3px) * -1) calc(var(--bevel, 3px) * -1) 0 0 var(--tile-dark);
+}
+
+.pb-piece-tile.is-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+.pb-piece {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-  width: min(100%, 440px);
+}
+
+.pb-piece-cell {
+  display: block;
+}
+
+/* Line clear (timings planned in game/clearFx.ts): each cleared line flashes,
+   its tiles pop outward from the clear's centre, sparkles fly off the line. */
+.pb-flash-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pb-clear-beam {
+  position: absolute;
+  z-index: 1;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--pb-accent);
+  animation: pb-beam-row 0.42s steps(6, end) both;
+}
+
+.pb-clear-beam.is-col {
+  animation-name: pb-beam-col;
+}
+
+.pb-flash-layer.is-multi .pb-clear-beam {
+  box-shadow:
+    0 0 0 2px var(--pb-accent),
+    0 0 0 4px #fff1a8;
+}
+
+@keyframes pb-beam-row {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scaleY(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes pb-beam-col {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scaleX(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+
+.pb-flash-cell {
+  position: absolute;
+  animation: pb-flash 0.46s steps(5, end) both;
+}
+
+@keyframes pb-flash {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.14);
+    filter: brightness(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* A 4-point pixel star; --dx / --dy is its flight away from the line. */
+.pb-clear-spark {
+  position: absolute;
+  z-index: 2;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  color: var(--pb-accent);
+  background: currentColor;
+  box-shadow:
+    4px 0 0 currentColor,
+    -4px 0 0 currentColor,
+    0 4px 0 currentColor,
+    0 -4px 0 currentColor;
+  animation: pb-clear-spark 0.6s steps(6, end) both;
+}
+
+.pb-clear-spark.is-gold {
+  color: #f2b23e;
+}
+
+.pb-clear-spark.is-white {
+  color: #ffffff;
+  filter: drop-shadow(1px 1px 0 var(--pb-accent));
+}
+
+.pb-flash-layer.is-multi .pb-clear-spark {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  box-shadow:
+    6px 0 0 currentColor,
+    -6px 0 0 currentColor,
+    0 6px 0 currentColor,
+    0 -6px 0 currentColor;
+  animation-duration: 0.72s;
+}
+
+@keyframes pb-clear-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 0.3), calc(var(--dy) * 0.3)) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.5) rotate(45deg);
+  }
+}
+
+/* Floating points, placed over the clear by GameScreen. */
+.pb-score-pop {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  translate: -50% -50%;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--pb-accent);
+  text-shadow:
+    2px 2px 0 #ffffff,
+    -2px -2px 0 #ffffff,
+    2px -2px 0 #ffffff,
+    -2px 2px 0 #ffffff,
+    0 4px 0 var(--pb-board-frame);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: pb-score-pop 1.15s steps(10, end) 60ms both;
+}
+
+.pb-score-pop.is-size-2 {
+  font-size: 34px;
+}
+
+.pb-score-pop.is-size-3 {
+  font-size: 40px;
+}
+
+.pb-score-pop small {
+  padding: 2px 7px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--pb-accent-ink);
+  text-shadow: none;
+  background: var(--pb-accent);
+  box-shadow:
+    0 -2px 0 0 var(--pb-board-frame),
+    0 2px 0 0 var(--pb-board-frame),
+    -2px 0 0 0 var(--pb-board-frame),
+    2px 0 0 0 var(--pb-board-frame);
+}
+
+@keyframes pb-score-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  22% {
+    transform: scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+.pb-boost {
+  position: absolute;
+  top: -12px;
+  right: 6px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pb-accent-ink);
+  cursor: pointer;
+  background: var(--pb-accent);
+  box-shadow:
+    0 -2px 0 0 var(--pb-board-frame),
+    0 2px 0 0 var(--pb-board-frame),
+    -2px 0 0 0 var(--pb-board-frame),
+    2px 0 0 0 var(--pb-board-frame);
+}
+
+.pb-boost-count {
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* The three pieces you can play. */
+.pb-tray {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }
 
 .pb-slot {
   display: grid;
   place-items: center;
-  height: clamp(50px, 10dvh, 88px);
-  background: rgba(255, 255, 255, 0.75);
-  border: 2px dashed var(--pb-line-strong);
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 -2px 0 0 var(--pb-empty-edge),
+    0 2px 0 0 var(--pb-empty-edge),
+    -2px 0 0 0 var(--pb-empty-edge),
+    2px 0 0 0 var(--pb-empty-edge);
+}
+
+.pb-slot:disabled {
+  cursor: default;
+}
+
+.pb-slot.is-selected {
+  background: #ffffff;
+  box-shadow:
+    0 -3px 0 0 var(--pb-accent),
+    0 3px 0 0 var(--pb-accent),
+    -3px 0 0 0 var(--pb-accent),
+    3px 0 0 0 var(--pb-accent);
+}
+
+.pb-slot.is-dragging .pb-piece {
+  opacity: 0.25;
+}
+
+.pb-slot.is-blocked .pb-piece {
+  opacity: 0.45;
+}
+
+.pb-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 rgba(78, 59, 92, 0.25));
+}
+
+/* Aiming banner for Bomb / Line Bomb. */
+.pb-aim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 1rem;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--pb-plum);
+}
+
+.pb-aim button {
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  background: var(--pb-plum-dark);
+}
+
+.pb-aim-axis {
+  display: flex;
+  gap: 2px;
+}
+
+.pb-aim-axis button.is-active,
+.pb-aim-cancel {
+  background: var(--pb-accent);
 }
 
 .pb-game-bottom {
@@ -1140,14 +1540,14 @@ button.pb-panel:active {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.5rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  padding: 0.4rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
 }
 
 .pb-game-fairy {
   width: 54px;
 }
 
-@media (min-height: 760px) {
+@media (min-height: 820px) {
   .pb-game-fairy {
     width: 72px;
   }
@@ -1163,6 +1563,8 @@ button.pb-panel:active {
   font-weight: 700;
   font-size: 13px;
   color: #ffffff;
+  /* A 1px hard shadow keeps white text crisp on the pastel buttons. */
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.22);
   cursor: pointer;
   box-shadow:
     0 -2px 0 0 rgba(0, 0, 0, 0.14),
@@ -1176,26 +1578,38 @@ button.pb-panel:active {
   transform: translateY(2px);
 }
 
-.pb-power-count {
-  margin-left: auto;
-  padding-left: 0.2rem;
-  font-size: 12px;
+.pb-power.is-active {
+  box-shadow:
+    0 -3px 0 0 var(--pb-ink),
+    0 3px 0 0 var(--pb-ink),
+    -3px 0 0 0 var(--pb-ink),
+    3px 0 0 0 var(--pb-ink);
 }
 
+.pb-power-count {
+  margin-left: auto;
+  padding: 0 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Deeper pastels so the white 13px labels reach 4.5:1 contrast. */
 .pb-power-mint {
-  background: #5fb39d;
+  background: #34806c;
 }
 
 .pb-power-peach {
-  background: #dc8a6b;
+  background: #b5573a;
 }
 
 .pb-power-lilac {
-  background: #9a7fcc;
+  background: #7c60ba;
 }
 
 .pb-power-sky {
-  background: #6b9bd2;
+  background: #4574b2;
 }
 
 .pb-overlay {
@@ -1212,9 +1626,68 @@ button.pb-panel:active {
 .pb-pause-card {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  width: min(100%, 300px);
+  gap: 0.8rem;
+  width: min(100%, 310px);
+  max-height: 100%;
+  overflow-y: auto;
   padding: 1.25rem;
+}
+
+.pb-theme-switch {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 8px;
+}
+
+.pb-theme-switch button {
+  padding: 3px;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: 0 0 0 2px transparent;
+}
+
+.pb-theme-switch button.is-selected {
+  box-shadow: 0 0 0 3px var(--pb-accent);
+}
+
+.pb-result-score {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  color: var(--pb-accent);
+}
+
+.pb-result-best {
+  align-self: center;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pb-accent-ink);
+  background: var(--pb-accent);
+}
+
+.pb-result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.pb-result-stats div {
+  padding: 4px;
+  background: var(--pb-cream);
+}
+
+.pb-result-stats dt {
+  font-size: 12px;
+  color: var(--pb-ink-soft);
+}
+
+.pb-result-stats dd {
+  font-size: 16px;
+  font-weight: 700;
 }
 
 /* Narrow phones (320px): tighten spacing, icon-only power-ups. */
@@ -1241,8 +1714,21 @@ button.pb-panel:active {
   .pb-pop-in,
   .pb-alert,
   .pb-overlay,
-  .pb-sparkle-burst {
+  .pb-sparkle-burst,
+  .pb-flash-cell,
+  .pb-score-pop,
+  .pb-clear-beam,
+  .pb-clear-spark,
+  .pb-fairy-heart {
     animation: none;
+  }
+
+  .pb-flash-cell,
+  .pb-score-pop,
+  .pb-clear-beam,
+  .pb-clear-spark,
+  .pb-fairy-hearts {
+    display: none;
   }
 
   .pb-panel,
@@ -1250,4 +1736,458 @@ button.pb-panel:active {
   .pb-back {
     transition: none;
   }
+}
+
+/* ---------- continue, settings, hearts ---------- */
+
+.pb-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow:
+    0 -2px 0 0 var(--pb-line-strong),
+    0 2px 0 0 var(--pb-line-strong),
+    -2px 0 0 0 var(--pb-line-strong),
+    2px 0 0 0 var(--pb-line-strong);
+}
+
+.pb-icon-btn.is-muted {
+  background: #f4eff7;
+  opacity: 0.85;
+}
+
+.pb-app .pb-icon-btn:focus-visible {
+  outline: 3px solid var(--pb-ink);
+  outline-offset: 3px;
+}
+
+/* In-game: shards sit under the mode name so the mute & pause buttons never crowd the score. */
+.pb-hud-shards {
+  display: flex;
+  margin-top: 5px;
+}
+
+.pb-hud-shards .pb-chip {
+  padding: 2px 7px;
+  font-size: 12px;
+}
+
+/* Main menu: shards, mute & settings beside the logo. */
+.pb-menu-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.pb-logo {
+  white-space: nowrap;
+}
+
+/* Small phones: slimmer header controls so the logo stays on one line. */
+@media (max-width: 360px) {
+  .pb-logo-heart {
+    display: none;
+  }
+
+  .pb-menu-actions {
+    gap: 6px;
+  }
+
+  .pb-menu-actions .pb-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.pb-continue {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: linear-gradient(90deg, #efe7ff, #fdeaf2);
+}
+
+.pb-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pb-ink-soft);
+  white-space: nowrap;
+}
+
+.pb-hearts-row {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.pb-hearts-next {
+  font-variant-numeric: tabular-nums;
+  color: var(--pb-ink);
+}
+
+.pb-mode-free {
+  font-size: 12px;
+  color: var(--pb-ink-soft);
+}
+
+.pb-setting {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem;
+}
+
+.pb-setting-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pb-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 64px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pb-ink);
+  cursor: pointer;
+  background: #ece6f2;
+  box-shadow:
+    0 -2px 0 0 var(--pb-line-strong),
+    0 2px 0 0 var(--pb-line-strong),
+    -2px 0 0 0 var(--pb-line-strong),
+    2px 0 0 0 var(--pb-line-strong);
+}
+
+.pb-switch.is-on {
+  color: #ffffff;
+  background: var(--pb-pink);
+}
+
+.pb-switch-wide {
+  width: 100%;
+}
+
+.pb-game .pb-switch.is-on {
+  background: var(--pb-accent);
+  color: var(--pb-accent-ink);
+}
+
+.pb-choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pb-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  font-family: inherit;
+  text-align: center;
+  color: var(--pb-ink);
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow:
+    0 -2px 0 0 var(--pb-line-strong),
+    0 2px 0 0 var(--pb-line-strong),
+    -2px 0 0 0 var(--pb-line-strong),
+    2px 0 0 0 var(--pb-line-strong);
+}
+
+.pb-choice.is-selected {
+  background: #fdeaf2;
+  box-shadow:
+    0 -3px 0 0 var(--pb-pink),
+    0 3px 0 0 var(--pb-pink),
+    -3px 0 0 0 var(--pb-pink),
+    3px 0 0 0 var(--pb-pink);
+}
+
+.pb-choice-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pb-choice-note {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--pb-ink-soft);
+}
+
+@media (max-width: 359px) {
+  .pb-choice-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- puzzle feedback ---------- */
+
+/* Gate dialogs (continue / out of hearts) sit in the screen, not over a game. */
+.pb-overlay-static {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  height: 100%;
+  background: transparent;
+}
+
+/* Keyboard cursor on a spot where the piece doesn't fit. */
+.pb-cell.is-blocked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(239, 79, 122, 0.25);
+  box-shadow: inset 0 0 0 3px var(--pb-alert);
+}
+
+/* Visible keyboard focus inside the puzzle. */
+.pb-app .pb-slot:focus-visible,
+.pb-app .pb-power:focus-visible,
+.pb-app .pb-pause:focus-visible {
+  outline: 3px solid var(--pb-ink);
+  outline-offset: 3px;
+}
+
+.pb-slot.is-shake {
+  animation: pb-shake 0.36s steps(6, end);
+}
+
+@keyframes pb-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Combo celebration over the board. */
+.pb-combo-burst {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  z-index: 6;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.pb-combo-burst-text {
+  display: block;
+  padding: 4px 12px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--pb-accent-ink);
+  white-space: nowrap;
+  background: var(--pb-accent);
+  box-shadow:
+    0 -3px 0 0 var(--pb-board-frame),
+    0 3px 0 0 var(--pb-board-frame),
+    -3px 0 0 0 var(--pb-board-frame),
+    3px 0 0 0 var(--pb-board-frame);
+  animation: pb-combo-pop 1.2s steps(10, end) forwards;
+}
+
+@keyframes pb-combo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-6deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.15) rotate(3deg);
+  }
+  35% {
+    transform: scale(1) rotate(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.pb-burst-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2px var(--pb-accent),
+    0 -8px 0 -2px #fff4a8,
+    0 8px 0 -2px #fff4a8;
+  rotate: calc(var(--i) * 45deg);
+  animation: pb-spark-fly 0.9s steps(8, end) forwards;
+}
+
+@keyframes pb-spark-fly {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(1);
+  }
+}
+
+/* The fairy cheers from a speech bubble. */
+.pb-fairy-bubble {
+  position: absolute;
+  bottom: 88%;
+  left: 40%;
+  z-index: 4;
+  padding: 3px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pb-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  background: #ffffff;
+  box-shadow:
+    0 -2px 0 0 var(--pb-ink),
+    0 2px 0 0 var(--pb-ink),
+    -2px 0 0 0 var(--pb-ink),
+    2px 0 0 0 var(--pb-ink);
+  animation: pb-bubble 1.8s steps(12, end) forwards;
+}
+
+@keyframes pb-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The fairy hops after a clear; bigger clears send up a few pixel hearts. */
+.pb-fairy-hop {
+  display: block;
+}
+
+.pb-fairy-hop.is-hop-a {
+  animation: pb-fairy-hop-a 0.55s steps(6, end);
+}
+
+.pb-fairy-hop.is-hop-b {
+  animation: pb-fairy-hop-b 0.55s steps(6, end);
+}
+
+/* Two identical hops: switching between them restarts the animation. */
+@keyframes pb-fairy-hop-a {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+  65% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+
+@keyframes pb-fairy-hop-b {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+  65% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+
+.pb-fairy-hearts {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Hearts rise beside her shoulders and over her head, never across her face. */
+.pb-fairy-heart {
+  position: absolute;
+  bottom: 50%;
+  left: calc(-18% + var(--i) * 56%);
+  display: block;
+  animation: pb-fairy-heart 1s steps(8, end) calc(var(--i) * 110ms) both;
+}
+
+.pb-fairy-heart:nth-child(2) {
+  bottom: 96%;
+}
+
+@keyframes pb-fairy-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.pb-result.is-won .pb-result-score {
+  animation: pb-pop 0.5s steps(5, end) both;
+}
+
+/* "Calm" animations (in-game setting, or the device preference). */
+.pb-calm *,
+.pb-calm *::before,
+.pb-calm *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.pb-calm .pb-flash-cell,
+.pb-calm .pb-score-pop,
+.pb-calm .pb-combo-burst,
+.pb-calm .pb-sparkle-burst,
+.pb-calm .pb-clear-beam,
+.pb-calm .pb-clear-spark,
+.pb-calm .pb-fairy-hearts {
+  display: none;
+}
+
+.pb-calm .pb-fairy-bubble {
+  opacity: 1;
 }

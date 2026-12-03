@@ -6,6 +6,7 @@ import {
   MISSION_SCOPES,
   THEME_IDS,
   type FairyId,
+  type GameMode,
   type ItemId,
   type MissionScope,
   type ThemeId,
@@ -16,6 +17,7 @@ import {
   type MissionCounters,
   type MissionScopeView,
 } from './missions';
+import { fullStamina, parseStamina, type Stamina } from './stamina';
 import { dailyPuzzleNumber, dayKey, nextReset, periodKey } from './time';
 
 export type Inventory = Record<ItemId, number>;
@@ -27,6 +29,20 @@ export type PlayerRecords = {
   dailyBest: { dateKey: string; score: number } | null;
 };
 
+/** "system" follows the device's reduce-motion setting. */
+export const MOTION_SETTINGS = ['system', 'full', 'reduced'] as const;
+export type MotionSetting = (typeof MOTION_SETTINGS)[number];
+
+export type PlayerSettings = {
+  sound: boolean;
+  motion: MotionSetting;
+};
+
+export const defaultSettings = (): PlayerSettings => ({ sound: true, motion: 'system' });
+
+export const isMotionSetting = (value: unknown): value is MotionSetting =>
+  MOTION_SETTINGS.some((setting) => setting === value);
+
 export type PlayerProfile = {
   themeId: ThemeId;
   equippedFairy: FairyId;
@@ -35,12 +51,26 @@ export type PlayerProfile = {
   themesTried: ThemeId[];
   inventory: Inventory;
   records: PlayerRecords;
+  /** Stage hearts (see shared/stamina.ts). */
+  stamina: Stamina;
+  settings: PlayerSettings;
 };
 
 export type DailyInfo = {
   dateKey: string;
   puzzleNumber: number;
   resetsAt: string;
+};
+
+/** An unfinished game saved on the server, shown as "Continue". */
+export type SavedGameSummary = {
+  sessionId: string;
+  mode: GameMode;
+  stage: number | null;
+  dateKey: string;
+  score: number;
+  piecesPlaced: number;
+  updatedAt: string;
 };
 
 export type PlayerSnapshot = {
@@ -50,6 +80,9 @@ export type PlayerSnapshot = {
   profile: PlayerProfile;
   missions: Record<MissionScope, MissionScopeView>;
   daily: DailyInfo;
+  savedGame: SavedGameSummary | null;
+  /** Server clock (ISO) so countdowns don't depend on the device clock. */
+  serverTime: string;
 };
 
 // ---------- guards (no casts: every value is checked) ----------
@@ -104,6 +137,8 @@ export const defaultProfile = (): PlayerProfile => ({
   themesTried: [],
   inventory: emptyInventory(),
   records: { endlessBest: 0, stagesCleared: 0, dailyBest: null },
+  stamina: fullStamina(),
+  settings: defaultSettings(),
 });
 
 /** Rebuilds a profile from stored JSON, falling back to defaults per field. */
@@ -128,6 +163,13 @@ export const parseProfile = (raw: unknown): PlayerProfile => {
   const inventory = raw.inventory;
   if (isRecord(inventory)) {
     for (const id of ITEM_IDS) profile.inventory[id] = toCount(inventory[id]);
+  }
+
+  profile.stamina = parseStamina(raw.stamina);
+  const settings = raw.settings;
+  if (isRecord(settings)) {
+    if (typeof settings.sound === 'boolean') profile.settings.sound = settings.sound;
+    if (isMotionSetting(settings.motion)) profile.settings.motion = settings.motion;
   }
 
   const records = raw.records;
@@ -214,6 +256,8 @@ export const buildGuestSnapshot = (now: Date): PlayerSnapshot => {
       now
     ),
     daily: buildDailyInfo(now),
+    savedGame: null,
+    serverTime: now.toISOString(),
   };
 };
 

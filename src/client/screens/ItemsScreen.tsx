@@ -1,18 +1,27 @@
 import { useState } from 'react';
 import { ITEM_IDS, ITEMS, type ItemId } from '../../shared/game';
+import { useNow } from '../app/hooks';
 import { usePlayer } from '../app/playerContext';
 import { BottomBar, ScreenHeader, ScreenLayout } from '../components/ScreenLayout';
-import { CountBadge, ItemIcon, PendingTag, UiIcon } from '../components/ui';
+import { MAX_HEARTS, settleStamina } from '../../shared/stamina';
+import { HeartsMeter } from '../components/Hearts';
+import { CountBadge, ItemIcon, PixelButton, UiIcon } from '../components/ui';
+
+/** Stamina refills restore stage hearts. */
+const STAMINA_ITEMS: readonly ItemId[] = ['staminaOne', 'staminaFive'];
 
 type ItemsScreenProps = { onBack: () => void; onMissions: () => void };
 
 export const ItemsScreen = ({ onBack, onMissions }: ItemsScreenProps) => {
-  const { snapshot } = usePlayer();
+  const { snapshot, busy, restoreHearts, clockOffset } = usePlayer();
   const { inventory } = snapshot.profile;
   const [selected, setSelected] = useState<ItemId>('swap');
   const item = ITEMS[selected];
   const owned = inventory[selected];
   const usableNow = selected === 'fairyShard';
+  const isStamina = STAMINA_ITEMS.includes(selected);
+  const now = useNow(1000);
+  const heartsFull = settleStamina(snapshot.profile.stamina, now.getTime() + clockOffset).hearts >= MAX_HEARTS;
 
   return (
     <ScreenLayout
@@ -62,12 +71,24 @@ export const ItemsScreen = ({ onBack, onMissions }: ItemsScreenProps) => {
               <span className="pb-count">Use: {item.usage}</span>
               {usableNow ? (
                 <span className="pb-ready">Spend on Fairies</span>
+              ) : owned > 0 && isStamina ? (
+                <span className="pb-ready">{heartsFull ? 'Hearts are full' : 'Ready to restore hearts'}</span>
               ) : owned > 0 ? (
-                <PendingTag>Ready once puzzles arrive</PendingTag>
+                <span className="pb-ready">Ready to use in puzzles</span>
               ) : (
                 <span className="pb-note">Earn it from Missions</span>
               )}
             </p>
+            {isStamina && !snapshot.isGuest && (
+              <div className="flex flex-wrap items-center gap-2">
+                <HeartsMeter />
+                {owned > 0 && (
+                  <PixelButton variant="lavender" disabled={busy || heartsFull} onClick={() => void restoreHearts(selected)}>
+                    <UiIcon id="heart" className="h-3 w-3" /> Use now
+                  </PixelButton>
+                )}
+              </div>
+            )}
           </div>
         </section>
       </div>

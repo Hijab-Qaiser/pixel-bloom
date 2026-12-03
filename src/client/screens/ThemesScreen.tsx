@@ -1,19 +1,9 @@
-import { THEME_IDS, THEMES, type ThemeId } from '../../shared/game';
+import { THEME_IDS, THEMES } from '../../shared/game';
 import { usePlayer } from '../app/playerContext';
 import { BottomBar, ScreenHeader, ScreenLayout } from '../components/ScreenLayout';
-import { PendingTag, UiIcon } from '../components/ui';
-
-/** Placeholder swatches until each theme's illustrated item set arrives. */
-export const ThemeSwatches = ({ themeId, className }: { themeId: ThemeId; className?: string }) => {
-  const theme = THEMES[themeId];
-  return (
-    <span className={`pb-swatches ${className ?? ''}`} style={{ backgroundColor: theme.wash }} aria-hidden>
-      {theme.swatches.map((color, index) => (
-        <span key={`${color}-${index}`} className="pb-swatch" style={{ backgroundColor: color }} />
-      ))}
-    </span>
-  );
-};
+import { UiIcon } from '../components/ui';
+import { ThemePreview } from '../game/ThemePreview';
+import { THEME_ART } from '../themes';
 
 export const ThemesScreen = ({ onBack }: { onBack: () => void }) => {
   const { snapshot, setTheme } = usePlayer();
@@ -22,18 +12,20 @@ export const ThemesScreen = ({ onBack }: { onBack: () => void }) => {
   return (
     <ScreenLayout
       header={<ScreenHeader title="Themes" icon="themes" />}
-      footer={<BottomBar onBack={onBack} tabs={[{ id: 'colors', label: 'Colors' }]} active="colors" />}
+      footer={<BottomBar onBack={onBack} tabs={[{ id: 'pieces', label: 'Puzzle pieces' }]} active="pieces" />}
     >
       <div className="mx-auto max-w-xl pt-2">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3" role="radiogroup" aria-label="Themes">
           {THEME_IDS.map((id) => {
             const isSelected = id === selected;
+            const theme = THEMES[id];
             return (
               <button
                 key={id}
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
+                aria-label={`${theme.name}: ${theme.tagline}. Pieces: ${THEME_ART[id].items.map((item) => item.name).join(', ')}`}
                 className={`pb-panel pb-theme ${isSelected ? 'is-selected' : ''}`}
                 onClick={() => {
                   if (!isSelected) void setTheme(id);
@@ -44,16 +36,14 @@ export const ThemesScreen = ({ onBack }: { onBack: () => void }) => {
                     <UiIcon id="check" className="h-3 w-3" />
                   </span>
                 )}
-                <ThemeSwatches themeId={id} />
-                <span className="pb-theme-name">{THEMES[id].name}</span>
+                <ThemePreview themeId={id} tilePx={26} className="self-center" />
+                <span className="pb-theme-name">{theme.name}</span>
+                <span className="pb-theme-tagline">{theme.tagline}</span>
               </button>
             );
           })}
         </div>
-        <p className="pb-note mt-5 flex flex-wrap items-center justify-center gap-2 text-center">
-          <PendingTag>Illustrated item sets coming soon</PendingTag>
-          <span>Each theme will bloom with its own set of puzzle pieces.</span>
-        </p>
+        <p className="pb-note mt-5 text-center">Your theme dresses every puzzle piece and the board. Switch anytime, even mid-game from the pause menu.</p>
       </div>
     </ScreenLayout>
   );

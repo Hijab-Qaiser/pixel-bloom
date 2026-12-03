@@ -3,6 +3,7 @@ import type { UiIconId } from '../art/icons';
 import { BORDER_PALETTE } from '../welcome/palette';
 import { BORDER_ROWS } from '../welcome/pixelMaps';
 import { pixelDataUrl } from '../welcome/pixels';
+import { SoundToggle } from './SoundToggle';
 import { AlertDot, UiIcon } from './ui';
 
 const BORDER_IMAGE = pixelDataUrl(BORDER_ROWS, BORDER_PALETTE);
@@ -25,7 +26,10 @@ export const ScreenHeader = ({ title, icon, action }: ScreenHeaderProps) => (
       <UiIcon id={icon} className="h-6 w-6 shrink-0" />
       <span>{title}</span>
     </h1>
-    {action}
+    <div className="flex shrink-0 items-center gap-2">
+      {action}
+      <SoundToggle />
+    </div>
   </header>
 );
 
