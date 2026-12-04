@@ -343,7 +343,6 @@ With thanks to:
 
 Founder · Game Designer · Pixel Artist & Full-Stack Developer
 
-Pixel Bloom Daily was designed, drawn and built by Hijab Qaiser for Reddit's Game of the Day Hackathon 2026.
 
 <p align="center">
 ✿ &nbsp; <i>"Little blocks."</i> &nbsp; ✿<br>
