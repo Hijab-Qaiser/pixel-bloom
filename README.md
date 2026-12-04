@@ -70,7 +70,6 @@ Four principles shape the design:
 | **Play on Reddit** | [r/pixel_bloom_daily_dev](https://www.reddit.com/r/pixel_bloom_daily_dev/) |
 | **Demo video** | [Watch on YouTube](https://youtu.be/Zs9mr9yHEu4) |
 | **Reddit Developer Platform** | [Pixel Bloom Daily on Devvit](https://developers.reddit.com/apps/pixel-bloom-daily) |
-| **Source code** | [Hijab-Qaiser/pixel-bloom](https://github.com/Hijab-Qaiser/pixel-bloom) |
 | **Platforms** | Reddit on desktop and mobile |
 
 1. Open Pixel Bloom on Reddit. Haya, the Bloom Fairy, walks into the card and waves hello.
