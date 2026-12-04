@@ -67,9 +67,10 @@ Four principles shape the design:
 
 | | |
 |---|---|
-| **Play on Reddit** | <!-- TODO: link to the live post or subreddit --> *Link coming soon* |
-| **Demo video** | <!-- TODO: link to the demo video --> *Coming soon* |
-| **Platforms** | Any Reddit client that supports interactive posts, on desktop and mobile |
+| Play on Reddit | [Play Pixel Bloom](https://www.reddit.com/r/pixel_bloom_daily_dev/) |
+| Demo Video | [Watch on YouTube](https://youtu.be/Zs9mr9yHEu4) |
+| Developer Platform | [Pixel Bloom on Devvit](https://developers.reddit.com/apps/pixel-bloom-daily) |
+| Platforms | Reddit Desktop and Mobile |
 
 1. Open the Pixel Bloom post. Haya, the Bloom Fairy, walks into the card and waves hello.
 2. Tap **Tap to bloom** to open the full game.
